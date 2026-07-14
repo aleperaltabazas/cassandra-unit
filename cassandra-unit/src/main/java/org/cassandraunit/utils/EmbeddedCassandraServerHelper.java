@@ -245,10 +245,12 @@ public class EmbeddedCassandraServerHelper {
     /**
      * Get embedded cassandra RPC port.
      *
-     * @return the cassandra RPC port
+     * @return 0 — Thrift/RPC was removed in Cassandra 4.x; this method is deprecated and no longer functional.
+     * @deprecated Thrift was removed in Cassandra 4.x. This method always returns 0.
      */
+    @Deprecated
     public static int getRpcPort() {
-        return DatabaseDescriptor.getRpcPort();
+        return 0;
     }
 
     /**
@@ -296,7 +298,7 @@ public class EmbeddedCassandraServerHelper {
         try {
             Files.delete(dir.toPath());
         } catch (Throwable t) {
-            throw new FSWriteError(t, dir);
+            throw new FSWriteError(t, dir.toPath());
         }
     }
     
